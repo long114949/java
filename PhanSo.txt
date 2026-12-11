@@ -1,4 +1,4 @@
-
+//PhanSo(colenhla)
 public class PhanSo {
     private int tu;
     private int mau;
