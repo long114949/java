@@ -1,0 +1,110 @@
+//Book
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class BookTest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        BookReaderWriter brw = new BookReaderWriter(sc);
+
+        int n = Integer.parseInt(sc.nextLine());
+
+        List<Book> list = new ArrayList<>();
+
+
+        for (int i = 0; i < n; i++) {
+            list.add(brw.readRecord());
+        }
+
+        Collections.sort(list);
+
+
+        for (Book book : list) {
+            brw.writeRecord(book);
+        }
+    }
+}
+class Book implements Comparable<Book> {
+    private String name;
+    private int numOfPages;
+    private double price;
+
+
+    public Book() {
+        this.name = null;
+        this.numOfPages = 0;
+        this.price = 0;
+    }
+
+    public Book(String name, int numOfPages, double price) {
+        this.name = name;
+        this.numOfPages = numOfPages;
+        this.price = price;
+    }
+
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getNumOfPages() {
+        return numOfPages;
+    }
+
+    public void setNumOfPages(int numOfPages) {
+        this.numOfPages = numOfPages;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s\t%d\t%.2f",
+                name, numOfPages, price);
+    }
+
+    public int compareTo(Book that) {
+        return Double.compare(this.price, that.price);
+    }
+}
+class BookReaderWriter {
+    private Scanner scanner;
+
+
+    public BookReaderWriter(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+
+    public Book readRecord() {
+        String line = scanner.nextLine();
+
+        String[] arr = line.split(" ");
+
+        Book book = new Book();
+
+        book.setName(arr[0]);
+        book.setNumOfPages(Integer.parseInt(arr[1]));
+        book.setPrice(Double.parseDouble(arr[2]));
+
+        return book;
+    }
+
+
+    public void writeRecord(Book book) {
+        System.out.println(book.toString());
+    }
+}
