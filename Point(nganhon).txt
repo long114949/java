@@ -1,0 +1,130 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+class Point {
+    private int x;
+    private int y;
+
+    // Constructor không tham số
+    public Point() {
+        this.x = 0;
+        this.y = 0;
+    }
+
+    // Constructor hai tham số
+    public Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    // Getter và Setter
+    public int getX() {
+        return x;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    // Dịch chuyển điểm
+    public void shift(int dx, int dy) {
+        this.x += dx;
+        this.y += dy;
+    }
+
+    // Tính khoảng cách giữa hai điểm
+    public double distance(Point that) {
+        int dx = this.x - that.x;
+        int dy = this.y - that.y;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    @Override
+    public String toString() {
+        return "Point(" + x + ", " + y + ")";
+    }
+}
+
+class Line {
+    private Point pointA;
+    private Point pointB;
+
+    // Constructor
+    public Line(Point pointA, Point pointB) {
+        this.pointA = pointA;
+        this.pointB = pointB;
+    }
+
+    // Getter hai điểm cuối
+    public Point endPointA() {
+        return pointA;
+    }
+
+    public Point endPointB() {
+        return pointB;
+    }
+
+    // Tính độ dài đường thẳng
+    public double length() {
+        return pointA.distance(pointB);
+    }
+
+    // Kiểm tra đường thẳng song song trục Y
+    public boolean isVertical() {
+        return pointA.getX() == pointB.getX();
+    }
+
+    // Kiểm tra đường thẳng song song trục X
+    public boolean isHorizontal() {
+        return pointA.getY() == pointB.getY();
+    }
+
+    @Override
+    public String toString() {
+        return pointA.toString() + "-->" + pointB.toString();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        double L = sc.nextDouble();
+
+        ArrayList<Line> lines = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            int x1 = sc.nextInt();
+            int y1 = sc.nextInt();
+            int x2 = sc.nextInt();
+            int y2 = sc.nextInt();
+
+            Point A = new Point(x1, y1);
+            Point B = new Point(x2, y2);
+
+            Line line = new Line(A, B);
+            lines.add(line);
+        }
+
+        System.out.printf("Nhung duong thang ngan hon %.2f%n", L);
+        System.out.println("Line\tLength");
+
+        for (Line line : lines) {
+            if (line.length() < L) {
+                System.out.printf("%s\t%.2f%n",
+                        line.toString(), line.length());
+            }
+        }
+
+        sc.close();
+    }
+}
