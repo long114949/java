@@ -1,0 +1,72 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
+class Rectangle {
+    protected int length;
+    protected int width;
+    protected double diagonal;
+
+    public Rectangle(int length, int width) {
+        this.length = length;
+        this.width = width;
+        this.diagonal = Math.sqrt(length * length + width * width);
+    }
+
+    public int area() {
+        return length * width;
+    }
+
+    @Override
+    public String toString() {
+        return "Rectangle(" + length + ", " + width + ")";
+    }
+
+    public int compareTo(Rectangle that) {
+        if (this.area() < that.area()) return -1;
+        if (this.area() > that.area()) return 1;
+        return 0;
+    }
+}
+class Square extends Rectangle {
+    public Square(int side) {
+        super(side, side);
+        this.diagonal = side * 1.4142;
+    }
+
+    public int getSide() {
+        return length;
+    }
+
+    @Override
+    public String toString() {
+        return "Square(" + length + ")";
+    }
+}
+
+
+public class ShapeTest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        List<Rectangle> list = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            int l = sc.nextInt();
+            int w = sc.nextInt();
+
+            if (l == w) {
+                list.add(new Square(l));
+            } else {
+                list.add(new Rectangle(l, w));
+            }
+        }
+
+        System.out.println("Shape\tArea");
+
+        for (Rectangle r : list) {
+            System.out.println(r + "\t" + r.area());
+        }
+    }
+}
